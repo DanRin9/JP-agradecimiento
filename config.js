@@ -28,7 +28,7 @@ const CONFIG = {
   },
 
   /* --------------------------------------------------------------------------
-     ESTRATEGIA TACTICAL (/estrategia-tactical)
+     ESTRATEGIA TACTICAL (/estrategia-tactical-073da8)
      Los tres botones de esa página. A diferencia del resto, acá los links ya son
      reales, así que los botones salen activos (salvo los que siguen marcados TODO).
      -------------------------------------------------------------------------- */
@@ -47,7 +47,7 @@ const CONFIG = {
         {
           cuando: 'Todos los miércoles',
           hora: '8:30 a. m.',
-          link: 'https://us06web.zoom.us/j/84882620322?pwd=YbXQwcaKBsJllbObR2cZuOzRmr0DbO.1',
+          link: 'https://us06web.zoom.us/j/88329664602?pwd=fPFbpiTu7Y2XecOdYIlqtwE8Nfz1aS.1',
         },
       ],
     },
@@ -90,7 +90,7 @@ const CONFIG = {
   },
 
   /* --------------------------------------------------------------------------
-     CONTENIDO EXCLUSIVO (/contenido-exclusivo)
+     CONTENIDO EXCLUSIVO (/contenido-exclusivo-073da8)
      Solo dos accesos: el Zoom de la operación en vivo y el grupo de WhatsApp.
      -------------------------------------------------------------------------- */
   contenidoExclusivo: {
@@ -100,7 +100,7 @@ const CONFIG = {
         {
           cuando: 'Todos los jueves',
           hora: '8:00 a. m.',
-          link: 'https://us06web.zoom.us/j/81011036363?pwd=NOiR0CAiqsgzNxbPFhjQBeGH2qN2hb.1',
+          link: 'https://us06web.zoom.us/j/87604383059?pwd=fRUAeoCsDlCMay5QuDyLg64zUzZfQ4.1',
         },
       ],
     },
@@ -482,7 +482,7 @@ const CONFIG = {
   },
 
   /* --------------------------------------------------------------------------
-     MES EXTRA (/mes-extra, antes /mes-de-acompanamiento)
+     MES EXTRA (/mes-extra-073da8, antes /mes-de-acompanamiento)
      Hub del mes extra (14 oct al 12 nov de 2026): qué sesiones en vivo hay,
      cuándo son y por dónde entrar, el botón a /grabaciones-extra, el contacto
      de asesoría tributaria y el acceso a la membresía. La clave sigue siendo
@@ -492,8 +492,8 @@ const CONFIG = {
   mesAcompanamiento: {
     // >>> ACTUALIZAR ACÁ cuando lleguen los links <<<
     links: {
-      operacionVivo: 'https://us06web.zoom.us/j/81011036363?pwd=NOiR0CAiqsgzNxbPFhjQBeGH2qN2hb.1',
-      recuentoSemanal: 'https://us06web.zoom.us/j/84882620322?pwd=YbXQwcaKBsJllbObR2cZuOzRmr0DbO.1',
+      operacionVivo: 'https://us06web.zoom.us/j/87604383059?pwd=fRUAeoCsDlCMay5QuDyLg64zUzZfQ4.1',
+      recuentoSemanal: 'https://us06web.zoom.us/j/88329664602?pwd=fPFbpiTu7Y2XecOdYIlqtwE8Nfz1aS.1',
       recuentoMiercoles14: 'https://us06web.zoom.us/j/88257240638?pwd=Ue6axcYcVhkMVbOqiSsLvWJLaay6zs.1',
       officeHoursFelipe: 'https://us06web.zoom.us/j/87387841807?pwd=G9ZgIovMKYlbjtNilrEwiYQfznd5yH.1',
       officeHoursEsteban: 'https://us06web.zoom.us/j/87308699927?pwd=26pNhD6irftt6gK0Lg2AtryOJa8aic.1',

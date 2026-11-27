@@ -237,7 +237,7 @@
   font-size: 14.5px;
   line-height: 1.55;
 }
-/* El titular es corto: no necesita el tamaño del de /estrategia-tactical. */
+/* El titular es corto: no necesita el tamaño del de /estrategia-tactical-073da8. */
 .pagina-selector .links-titulo { max-width: 20ch; }
 .pagina-selector .links-titulo em { white-space: normal; }
 
@@ -333,7 +333,7 @@
 }
 
 /* ============================================================================
-   /estrategia-tactical: misma página base, cuatro botones (Zoom, Bitácora,
+   /estrategia-tactical-073da8: misma página base, cuatro botones (Zoom, Bitácora,
    Pre-Mercado, Exness)
    ============================================================================ */
 
@@ -419,7 +419,7 @@
 
 .recuento-zoom__btn { flex: 0 0 auto; width: auto; min-height: 52px; padding: 12px 20px; }
 
-/* Recuento semanal destacado en /estrategia-tactical: vive dentro del grid, a
+/* Recuento semanal destacado en /estrategia-tactical-073da8: vive dentro del grid, a
    todo el ancho, con borde y brillo dorado para que se lea antes que Bitácora y
    Pre-Mercado. */
 .links-grid > .recuento-zoom {
@@ -459,12 +459,12 @@
   border-color: var(--amarillo);
 }
 
-/* /contenido-exclusivo: la operación en vivo usa la misma tarjeta destacada. */
+/* /contenido-exclusivo-073da8: la operación en vivo usa la misma tarjeta destacada. */
 .pagina-contenido .links-grid > .recuento-zoom { margin-bottom: 4px; }
 
 /* El override de 2 columnas de arriba gana por especificidad sobre el reset a
    1fr del .links-grid base en mobile, así que hay que repetirlo acá para que
-   /estrategia-tactical también apile en una sola columna en pantallas chicas. */
+   /estrategia-tactical-073da8 también apile en una sola columna en pantallas chicas. */
 @media (max-width: 720px) {
   .pagina-estrategia .links-grid { grid-template-columns: 1fr; }
   .recuento-zoom__fila { flex-direction: column; align-items: stretch; }
@@ -1023,7 +1023,7 @@
 }
 
 /* ============================================================================
-   /mes-extra (antes /mes-de-acompanamiento): seis bloques de naturaleza distinta (dos tipos de
+   /mes-extra-073da8 (antes /mes-de-acompanamiento): seis bloques de naturaleza distinta (dos tipos de
    sesión recurrente, una franja de dos personas, una sesión única, un
    contacto directo y la membresía), así que a propósito NO comparten borde,
    radio ni sombra entre sí.

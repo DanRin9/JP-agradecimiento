@@ -1,5 +1,5 @@
 /* ============================================================================
-   ESTRATEGIA: render de /estrategia-tactical.
+   ESTRATEGIA: render de /estrategia-tactical-073da8.
    Canal de Telegram (protagonista), el recuento semanal destacado (Zoom + link a
    sus grabaciones), la bitácora de operaciones y el canal de Pre-Mercado.
    ============================================================================ */

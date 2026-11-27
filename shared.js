@@ -296,7 +296,7 @@
 
   // Sección de filas de Zoom (título + una fila por sesión con su botón). Las
   // sesiones con `hasta` (ISO con hora Colombia) que ya pasaron no se pintan; si
-  // no queda ninguna, el contenedor se oculta. Usada por /estrategia-tactical y
+  // no queda ninguna, el contenedor se oculta. Usada por /estrategia-tactical-073da8 y
   // /contenido-exclusivo.
   function pintarFilasZoom(bloque, cont) {
     if (!cont) return;

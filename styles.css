@@ -102,7 +102,7 @@ body {
 
 /* Texto plano, sin pill ni glow: SOLO el badge dinámico de tier (básica/premium).
    Scoping por #id, no por .badge: el badge estático de /links-comunidad ("Acceso a la
-   comunidad") y el de /estrategia-tactical ("Estrategia Tactical") no llevan id="badge",
+   comunidad") y el de /estrategia-tactical-073da8 ("Estrategia Tactical") no llevan id="badge",
    así que no se tocan. */
 #badge {
   border: 0;

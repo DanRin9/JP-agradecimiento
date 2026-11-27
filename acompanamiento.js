@@ -1,5 +1,5 @@
 /* ============================================================================
-   ACOMPAÑAMIENTO: render de /mes-extra (antes /mes-de-acompanamiento). Vista
+   ACOMPAÑAMIENTO: render de /mes-extra-073da8 (antes /mes-de-acompanamiento). Vista
    única (sin location.hash): hero con la vigencia calculada, horario resumido,
    botón a /grabaciones-extra, tarjetas de sesión recurrente, franja de office
    hours, recuento del miércoles 14 (sesión única, se oculta al pasar),
