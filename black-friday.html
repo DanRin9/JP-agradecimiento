@@ -9,16 +9,18 @@
   <meta property="og:title" content="Black Friday JP Tactical">
   <meta property="og:description" content="Dos ofertas por tiempo limitado: Membresía anual Premium y el paquete con De Cero a Tactical Investor.">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://jp-agradecimiento.vercel.app/assets/bf/hero-jp.jpg">
   <title>Black Friday JP Tactical</title>
 
   <link rel="icon" href="/assets/logo-isotipo.webp" type="image/webp">
   <link rel="preload" href="/assets/fonts/raleway.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/logo-lockup.webp" as="image">
+  <link rel="preload" href="/assets/bf/hero-jp.jpg" as="image">
   <link rel="stylesheet" href="/assets/fonts/fonts.css">
 
   <style>
-    /* Tokens de marca (los mismos de /styles.css). Esta página lleva su CSS
-       adentro a propósito: carga en una sola petición y no toca las demás. */
+    /* Mismos tokens que el resto de JP-agradecimiento (/styles.css). Esta
+       página lleva su CSS adentro a propósito: carga en una sola petición y
+       no toca ninguna otra página. */
     :root {
       --negro: #0A0A0A;
       --superficie: #151515;
@@ -28,12 +30,11 @@
       --amarillo-grad: linear-gradient(135deg, #FFD84A 0%, #F0B400 100%);
       --amarillo-linea: rgba(255, 198, 0, 0.26);
       --texto: #F5F5F5;
-      --texto-2: #A3A3A3;
+      --texto-2: #9A9A9A;
       --whatsapp: #25D366;
       --whatsapp-vivo: #2BE873;
       --glow: 0 8px 30px rgba(255, 198, 0, 0.24);
       --radio: 12px;
-      --ancho: 480px;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; overflow-x: hidden; }
@@ -41,270 +42,316 @@
       background: var(--negro);
       color: var(--texto);
       font-family: 'Raleway', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      font-size: 16px;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-      padding-bottom: 88px; /* espacio para el botón flotante */
+      font-size: 16px; line-height: 1.6;
+      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+      padding-bottom: 90px;
     }
     :focus-visible { outline: 2px solid var(--amarillo); outline-offset: 3px; border-radius: 4px; }
-    a { color: inherit; }
     h1, h2, h3, p, ul { margin: 0; }
     ul { padding: 0; list-style: none; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
 
-    .envoltorio { max-width: var(--ancho); margin: 0 auto; padding: 0 20px; }
-
-    /* ---------- Hero ---------- */
-    .portada {
-      position: relative;
+    /* Halo dorado de fondo, el mismo recurso de /links-comunidad. */
+    .fondo {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
       background:
-        radial-gradient(120% 60% at 50% 0%, rgba(255, 198, 0, 0.20) 0%, rgba(255, 198, 0, 0) 62%),
-        var(--negro);
-      border-bottom: 1px solid var(--amarillo-linea);
-      padding-bottom: 22px;
+        radial-gradient(60% 40% at 50% 28%, rgba(255, 198, 0, 0.09) 0%, transparent 70%),
+        radial-gradient(40% 30% at 50% 100%, rgba(255, 198, 0, 0.05) 0%, transparent 70%);
     }
-    .portada::before {
-      content: "";
-      position: absolute; inset: 0 0 auto 0; height: 3px;
-      background: var(--amarillo-grad);
-    }
-    .header { padding: 18px 0 14px; display: flex; justify-content: center; }
-    .header img { height: 40px; width: auto; display: block; }
+    .pagina { position: relative; z-index: 1; }
+    .col { max-width: 520px; margin: 0 auto; padding: 0 20px; }
 
-    .hero { text-align: center; }
+    /* ---------- Hero con foto de Juan Pablo ---------- */
+    .hero { position: relative; min-height: 330px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+    .hero__foto {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: 50% 22%;
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0;
+      background:
+        linear-gradient(180deg, rgba(10, 10, 10, 0.72) 0%, rgba(10, 10, 10, 0) 34%, rgba(10, 10, 10, 0.55) 62%, var(--negro) 100%);
+    }
+    .hero > .col { position: relative; z-index: 1; }
+    .hero__top { padding-top: 18px; }
+    .hero__top img { height: 40px; width: auto; }
+    .hero__txt { padding-bottom: 14px; text-align: center; }
     .badge {
-      display: inline-block;
-      font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--negro); background: var(--amarillo-grad);
-      border-radius: 999px; padding: 5px 14px; margin-bottom: 10px;
+      display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--amarillo); border: 1px solid var(--amarillo-linea); background: rgba(10, 10, 10, 0.6);
+      border-radius: 999px; padding: 6px 15px; margin-bottom: 12px;
     }
     .hero h1 {
-      font-size: clamp(34px, 11vw, 46px);
-      line-height: 1.02; font-weight: 800; letter-spacing: -0.01em;
-      text-transform: uppercase;
+      font-weight: 800; font-size: clamp(32px, 9.4vw, 46px); line-height: 1.06;
+      letter-spacing: -0.02em; text-transform: uppercase; text-wrap: balance;
     }
-    .hero h1 .oro {
-      display: block;
-      background: var(--amarillo-grad);
-      -webkit-background-clip: text; background-clip: text;
-      -webkit-text-fill-color: transparent; color: var(--amarillo);
-    }
-    .hero__sub { margin: 10px auto 16px; color: var(--texto-2); font-size: 15px; max-width: 34ch; }
+    .hero h1 em { font-style: normal; color: var(--amarillo); display: block; }
+    .hero__sub { margin-top: 8px; font-size: 14.5px; color: #CFCFCF; }
 
-    /* ---------- Tarjetas de oferta (arriba del pliegue) ---------- */
-    .ofertas { display: grid; gap: 12px; }
+    /* ---------- Tarjetas de oferta ---------- */
+    .ofertas { display: grid; gap: 14px; padding: 4px 0 8px; }
     .oferta {
-      position: relative; text-align: left;
-      background: var(--superficie);
-      border: 1px solid var(--amarillo-linea);
-      border-radius: var(--radio);
-      padding: 14px 16px 16px;
+      position: relative; background: var(--superficie); border: 1px solid var(--borde);
+      border-radius: var(--radio); padding: 14px;
     }
-    .oferta--top {
-      background: linear-gradient(180deg, #1D1708 0%, var(--superficie) 70%);
-      border: 1.5px solid var(--amarillo);
-      box-shadow: var(--glow);
-    }
+    .oferta--top { border-color: var(--amarillo); box-shadow: var(--glow); }
     .sello {
-      position: absolute; top: -11px; right: 14px;
-      background: var(--amarillo-grad); color: var(--negro);
-      font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
-      border-radius: 999px; padding: 4px 12px;
+      position: absolute; top: -10px; right: 14px; background: var(--amarillo); color: #1F1600;
+      font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+      border-radius: 999px; padding: 4px 11px;
     }
-    .oferta__nombre { font-size: 15px; font-weight: 700; line-height: 1.25; padding-right: 4px; }
-    .oferta__nombre small { display: block; font-size: 12px; font-weight: 500; color: var(--texto-2); margin-top: 2px; }
-    .precio { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin: 8px 0 12px; }
-    .precio__ahora {
-      font-size: 38px; font-weight: 800; line-height: 1; letter-spacing: -0.02em;
-      background: var(--amarillo-grad);
-      -webkit-background-clip: text; background-clip: text;
-      -webkit-text-fill-color: transparent; color: var(--amarillo);
-      font-variant-numeric: tabular-nums;
-    }
-    .precio__ahora span { font-size: 15px; font-weight: 700; letter-spacing: 0; margin-right: 4px; }
-    .precio__antes { font-size: 14px; color: var(--texto-2); font-variant-numeric: tabular-nums; }
+    .oferta__fila { display: flex; gap: 14px; align-items: center; }
+    .oferta__portada { flex: 0 0 auto; width: 84px; height: 84px; border-radius: 10px; border: 1px solid var(--borde); object-fit: cover; }
+    .oferta__nombre { font-size: 15px; font-weight: 700; line-height: 1.25; }
+    .precio { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; margin-top: 6px; }
+    .precio__ahora { font-size: 32px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; color: var(--amarillo); font-variant-numeric: tabular-nums; }
+    .precio__ahora small { font-size: 14px; font-weight: 700; margin-right: 4px; letter-spacing: 0; }
+    .precio__antes { font-size: 13.5px; color: var(--texto-2); font-variant-numeric: tabular-nums; }
     .precio__ahorro { flex-basis: 100%; font-size: 12px; font-weight: 600; color: var(--amarillo); }
 
-    .boton {
+    .btn {
       display: flex; align-items: center; justify-content: center; text-align: center;
-      min-height: 50px; padding: 12px 18px;
-      font: inherit; font-size: 16px; font-weight: 800; letter-spacing: 0.01em;
-      text-decoration: none; border-radius: var(--radio);
-      transition: transform 0.15s ease;
+      width: 100%; min-height: 52px; padding: 13px 18px; margin-top: 12px;
+      font: inherit; font-size: 15px; font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase;
+      text-decoration: none; border-radius: var(--radio); border: 1px solid var(--borde);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
     }
-    .boton:active { transform: scale(0.98); }
-    .boton--oro { background: var(--amarillo-grad); color: var(--negro); box-shadow: var(--glow); }
-    .boton--linea { border: 1.5px solid var(--amarillo); color: var(--amarillo); background: transparent; }
-    .boton--wa { background: var(--whatsapp-vivo); color: #06260F; }
-    .boton--wa-linea { border: 1.5px solid var(--whatsapp); color: var(--whatsapp); background: transparent; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn--hotmart { background: var(--amarillo-grad); border: 0; color: #1F1600; box-shadow: var(--glow); }
+    .btn--hotmart:hover { box-shadow: 0 12px 38px rgba(255, 198, 0, 0.36); }
+    .btn--linea { background: transparent; border-color: var(--amarillo); color: var(--amarillo); }
+    .btn--linea:hover { background: rgba(255, 198, 0, 0.08); }
+    .btn--wa { background: var(--whatsapp-vivo); border-color: var(--whatsapp-vivo); color: #06210D; }
+    .btn--wa-soporte { background: transparent; border-color: rgba(37, 211, 102, 0.42); color: var(--whatsapp); }
+    .btn--wa-soporte:hover { background: rgba(37, 211, 102, 0.08); border-color: var(--whatsapp); }
     .ver-mas { display: block; text-align: center; margin-top: 10px; font-size: 13px; color: var(--texto-2); text-decoration: underline; text-underline-offset: 3px; }
 
     /* ---------- Secciones ---------- */
-    section { padding: 40px 0 0; }
-    .kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--amarillo); margin-bottom: 8px; }
-    h2 { font-size: 26px; line-height: 1.15; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 8px; }
-    .intro { color: var(--texto-2); font-size: 15px; margin-bottom: 18px; }
+    section { padding-top: 46px; }
+    .divisor { height: 1px; border: 0; margin: 38px 0 0; background: linear-gradient(90deg, transparent, var(--amarillo-linea) 50%, transparent); }
+    .kicker { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amarillo); margin-bottom: 8px; }
+    h2 { font-weight: 800; font-size: clamp(24px, 7vw, 32px); line-height: 1.1; letter-spacing: -0.02em; text-transform: uppercase; text-wrap: balance; }
+    h2 em { font-style: normal; color: var(--amarillo); }
+    .intro { margin-top: 10px; color: var(--texto-2); font-size: 15px; }
+    .encabezado { display: flex; gap: 16px; align-items: center; margin-bottom: 18px; }
+    .encabezado img { flex: 0 0 auto; width: 92px; height: 92px; border-radius: 12px; border: 1px solid var(--borde); object-fit: cover; }
 
-    .detalle {
-      background: var(--superficie); border: 1px solid var(--borde);
-      border-radius: var(--radio); padding: 20px 18px; margin-bottom: 14px;
-    }
-    .detalle--top { border-color: var(--amarillo-linea); background: linear-gradient(180deg, #17130A 0%, var(--superficie) 60%); }
-    .detalle h3 { font-size: 19px; line-height: 1.2; font-weight: 800; margin-bottom: 4px; }
-    .detalle__precio { font-size: 14px; color: var(--amarillo); font-weight: 700; margin-bottom: 14px; }
-    .detalle__precio del { color: var(--texto-2); font-weight: 500; margin-left: 6px; }
+    .banner { width: 100%; height: auto; border-radius: var(--radio); border: 1px solid var(--borde); margin-bottom: 16px; }
+
+    .mosaico { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+    .tile { display: block; }
+    .tile img { width: 100%; height: auto; aspect-ratio: 5 / 2; object-fit: cover; border-radius: 10px; border: 1px solid var(--borde); }
+    .tile h3 { margin-top: 8px; font-size: 13.5px; font-weight: 700; line-height: 1.25; }
+    .tile p { margin-top: 2px; font-size: 12.5px; line-height: 1.4; color: var(--texto-2); }
+
+    .lista { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 4px 16px; }
     .lista li {
-      position: relative; padding: 7px 0 7px 28px; font-size: 15px; line-height: 1.45;
-      border-top: 1px solid var(--borde);
+      position: relative; padding: 11px 0 11px 28px; font-size: 14.5px; line-height: 1.45; border-top: 1px solid var(--borde);
     }
     .lista li:first-child { border-top: 0; }
     .lista li::before {
-      content: ""; position: absolute; left: 0; top: 10px; width: 18px; height: 18px;
+      content: ""; position: absolute; left: 0; top: 13px; width: 18px; height: 18px;
       background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFC600' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat;
     }
     .lista strong { font-weight: 700; }
-    .detalle .boton { margin-top: 16px; }
     .nota { font-size: 12.5px; color: var(--texto-2); margin-top: 12px; }
 
     /* ---------- Comparativa ---------- */
-    .tabla-wrap { overflow-x: auto; border: 1px solid var(--borde); border-radius: var(--radio); }
+    .tabla-wrap { margin-top: 18px; overflow-x: auto; border: 1px solid var(--borde); border-radius: var(--radio); background: var(--superficie); }
     table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 360px; }
     th, td { padding: 11px 12px; text-align: left; vertical-align: top; border-top: 1px solid var(--borde); }
-    thead th { border-top: 0; background: var(--superficie); font-size: 12px; letter-spacing: 0.04em; }
-    thead th:last-child, tbody td:last-child { background: rgba(255, 198, 0, 0.06); }
+    thead th { border-top: 0; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--texto-2); }
     thead th:last-child { color: var(--amarillo); }
+    tbody td:last-child { background: rgba(255, 198, 0, 0.05); }
     tbody th { color: var(--texto-2); font-weight: 600; width: 28%; }
 
-    /* ---------- Prueba social ---------- */
-    .prueba { text-align: center; }
-    .prueba__frase { font-size: 17px; font-weight: 700; line-height: 1.35; margin-bottom: 18px; }
+    /* ---------- Galería de Juan Pablo ---------- */
+    .galeria { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+    .galeria img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; border: 1px solid var(--borde); }
+    .galeria__grande { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+    .galeria__chica { aspect-ratio: 1 / 1; }
+    .prueba { text-align: center; margin-top: 24px; }
+    .prueba__frase { font-size: 16px; font-weight: 700; line-height: 1.35; margin-bottom: 16px; }
     .prueba__frase em { font-style: normal; color: var(--amarillo); }
-    .logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 18px 26px; }
-    .logos img { height: calc(var(--alto) * 1px); width: auto; max-width: 100%; display: block; filter: grayscale(1); opacity: 0.7; }
+    .logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px 24px; }
+    .logos img { height: calc(var(--alto) * 1px); width: auto; filter: grayscale(1); opacity: 0.72; }
 
     /* ---------- FAQ ---------- */
-    details { border-top: 1px solid var(--borde); padding: 4px 0; }
+    details { border-top: 1px solid var(--borde); padding: 2px 0; }
     details:last-of-type { border-bottom: 1px solid var(--borde); }
-    summary {
-      cursor: pointer; list-style: none; font-weight: 700; font-size: 16px; line-height: 1.35;
-      padding: 12px 28px 12px 0; position: relative; min-height: 44px;
-    }
+    summary { cursor: pointer; list-style: none; font-weight: 700; font-size: 15.5px; line-height: 1.35; padding: 13px 28px 13px 0; position: relative; min-height: 46px; }
     summary::-webkit-details-marker { display: none; }
-    summary::after {
-      content: "+"; position: absolute; right: 2px; top: 8px; font-size: 24px; font-weight: 500; color: var(--amarillo); line-height: 1.2;
-    }
+    summary::after { content: "+"; position: absolute; right: 2px; top: 9px; font-size: 24px; font-weight: 500; color: var(--amarillo); line-height: 1.2; }
     details[open] summary::after { content: "\2212"; }
-    details p { color: var(--texto-2); font-size: 15px; padding: 0 0 14px; }
+    details p { color: var(--texto-2); font-size: 14.5px; padding: 0 0 14px; }
+    details .btn { margin: 0 0 16px; }
+    .faq { margin-top: 18px; }
 
     /* ---------- Soporte ---------- */
-    .soporte { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 22px 18px; text-align: center; }
-    .soporte .botones { display: grid; gap: 10px; margin-top: 16px; }
-    .soporte h2 { font-size: 22px; }
+    .soporte { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 24px 18px; text-align: center; }
+    .soporte h2 { font-size: 24px; }
+    .soporte .botones { display: grid; gap: 0; margin-top: 8px; }
 
     /* ---------- Pie ---------- */
-    .pie { margin-top: 44px; border-top: 1px solid var(--amarillo-linea); padding: 28px 0 32px; text-align: center; }
+    .pie { margin-top: 48px; border-top: 1px solid var(--borde); padding: 28px 0 34px; text-align: center; }
     .pie__limitada {
-      display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--negro); background: var(--amarillo-grad); border-radius: 999px; padding: 7px 16px; margin-bottom: 16px;
+      display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--amarillo); border: 1px solid var(--amarillo-linea); background: rgba(255, 198, 0, 0.07);
+      border-radius: 999px; padding: 7px 16px; margin-bottom: 16px;
     }
-    .pie__legal { font-size: 12px; line-height: 1.55; color: var(--texto-2); max-width: 44ch; margin: 0 auto 10px; }
+    .pie__logo { height: 26px; width: auto; margin: 0 auto 14px; opacity: 0.9; }
+    .pie__legal { font-size: 12px; line-height: 1.55; color: var(--texto-2); max-width: 46ch; margin: 0 auto 10px; }
     .pie__meta { font-size: 11.5px; color: #8A8A8A; }
     .pie__meta a { text-decoration: none; }
 
     /* ---------- WhatsApp flotante ---------- */
     .flotante {
       position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom));
-      width: 58px; height: 58px; border-radius: 50%;
-      background: var(--whatsapp-vivo); color: #06260F;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55); z-index: 10;
+      width: 58px; height: 58px; border-radius: 50%; background: var(--whatsapp-vivo); color: #06260F;
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55); z-index: 10;
     }
     .flotante svg { width: 30px; height: 30px; display: block; }
 
     .solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-    @media (min-width: 640px) {
-      .envoltorio { --ancho: 560px; max-width: 560px; }
-      .ofertas { grid-template-columns: 1fr 1fr; }
-      .envoltorio.ancho { max-width: 760px; }
+    @media (min-width: 720px) {
+      .col { max-width: 880px; }
+      .hero { min-height: 420px; }
+      .hero__foto { object-position: 50% 24%; }
+      .ofertas { grid-template-columns: 1fr 1fr; align-items: stretch; }
+      .oferta { display: flex; flex-direction: column; justify-content: space-between; }
+      .mosaico { grid-template-columns: repeat(3, 1fr); }
+      .galeria { grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; }
+      .galeria__grande { grid-column: 1; grid-row: 1 / 3; aspect-ratio: auto; }
+      .galeria__chica { aspect-ratio: auto; }
+      .contenido { max-width: 640px; margin-left: auto; margin-right: auto; }
     }
-    @media (prefers-reduced-motion: reduce) { .boton { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
   </style>
 </head>
 
 <body>
+  <div class="fondo" aria-hidden="true"></div>
 
-  <header class="portada">
-    <div class="envoltorio">
-      <div class="header">
+  <div class="pagina">
+
+    <header class="hero">
+      <img class="hero__foto" src="/assets/bf/hero-jp.jpg" alt="Juan Pablo Vieira presentando una estrategia sobre una gráfica" width="900" height="1125" fetchpriority="high">
+      <div class="col hero__top" style="width:100%">
         <img src="/assets/logo-lockup.webp" alt="JP Tactical Trading" width="42" height="40">
       </div>
-
-      <div class="hero">
+      <div class="col hero__txt" style="width:100%">
         <span class="badge">Oferta por tiempo limitado</span>
-        <h1>Black Friday <span class="oro">JP Tactical</span></h1>
+        <h1>Black Friday <em>JP Tactical</em></h1>
         <p class="hero__sub">Dos formas de entrar con Juan Pablo Vieira.</p>
       </div>
+    </header>
+
+    <main class="col">
 
       <div class="ofertas">
         <article class="oferta">
-          <h2 class="oferta__nombre" style="font-size:15px;margin:0;">Membresía anual Premium
-            <small>Estrategias, informes y sesiones en vivo todo el año</small>
-          </h2>
-          <p class="precio">
-            <span class="precio__ahora"><span>USD</span>500</span>
-            <span class="precio__antes"><span class="solo-lectores">Precio normal </span><del>USD 835,20</del></span>
-            <span class="precio__ahorro">Ahorras USD 335,20</span>
-          </p>
-          <a class="boton boton--linea" href="https://pay.hotmart.com/S106746711K?off=mj8uw368" target="_blank" rel="noopener noreferrer">Quiero la anual</a>
+          <div class="oferta__fila">
+            <img class="oferta__portada" src="/assets/bf/portada-premium.jpg" alt="" width="84" height="84">
+            <div>
+              <h2 class="oferta__nombre" style="font-size:15px;letter-spacing:0;text-transform:none;line-height:1.25;">Membresía anual Premium</h2>
+              <p class="precio">
+                <span class="precio__ahora"><small>USD</small>500</span>
+                <span class="precio__antes"><span class="solo-lectores">Precio normal </span><del>USD 835,20</del></span>
+                <span class="precio__ahorro">Ahorras USD 335,20</span>
+              </p>
+            </div>
+          </div>
+          <a class="btn btn--linea" href="https://pay.hotmart.com/S106746711K?off=mj8uw368" target="_blank" rel="noopener noreferrer">Quiero la anual</a>
           <a class="ver-mas" href="#anual">Ver qué incluye</a>
         </article>
 
         <article class="oferta oferta--top">
           <span class="sello">Mejor valor</span>
-          <h2 class="oferta__nombre" style="font-size:15px;margin:0;">Membresía anual + De Cero a Tactical Investor
-            <small>El entrenamiento completo y un año de Premium</small>
-          </h2>
-          <p class="precio">
-            <span class="precio__ahora"><span>USD</span>1.176</span>
-            <span class="precio__antes"><span class="solo-lectores">Precio normal </span><del>USD 2.335,20</del></span>
-            <span class="precio__ahorro">Ahorras USD 1.159,20</span>
-          </p>
-          <a class="boton boton--oro" href="https://pay.hotmart.com/W106936189B?off=z85gik16" target="_blank" rel="noopener noreferrer">Quiero el paquete</a>
+          <div class="oferta__fila">
+            <img class="oferta__portada" src="/assets/bf/portada-decero.jpg" alt="" width="84" height="84">
+            <div>
+              <h2 class="oferta__nombre" style="font-size:15px;letter-spacing:0;text-transform:none;line-height:1.25;">Membresía anual + De Cero a Tactical Investor</h2>
+              <p class="precio">
+                <span class="precio__ahora"><small>USD</small>1.176</span>
+                <span class="precio__antes"><span class="solo-lectores">Precio normal </span><del>USD 2.335,20</del></span>
+                <span class="precio__ahorro">Ahorras USD 1.159,20</span>
+              </p>
+            </div>
+          </div>
+          <a class="btn btn--hotmart" href="https://pay.hotmart.com/W106936189B?off=z85gik16" target="_blank" rel="noopener noreferrer">Quiero el paquete</a>
           <a class="ver-mas" href="#paquete">Ver qué incluye</a>
         </article>
       </div>
-    </div>
-  </header>
 
-  <main class="envoltorio">
+      <hr class="divisor">
 
-    <section id="anual" aria-labelledby="t-anual">
-      <p class="kicker">Oferta 1</p>
-      <h2 id="t-anual">Membresía anual Premium</h2>
-      <p class="intro">Ve en tiempo real qué opera Juan Pablo, cuándo entra, cuándo sale y por qué.</p>
-      <div class="detalle">
-        <p class="detalle__precio">USD 500 al año <del>USD 835,20</del></p>
+      <section id="anual" aria-labelledby="t-anual" class="contenido">
+        <div class="encabezado">
+          <img src="/assets/bf/portada-premium.jpg" alt="" width="92" height="92" loading="lazy" decoding="async">
+          <div>
+            <p class="kicker">Oferta 1</p>
+            <h2 id="t-anual">Membresía anual <em>Premium</em></h2>
+          </div>
+        </div>
+        <p class="intro" style="margin:0 0 18px;">Ve en tiempo real qué opera Juan Pablo, cuándo entra, cuándo sale y por qué. USD 500 al año en lugar de USD 835,20.</p>
+
+        <div class="mosaico">
+          <div class="tile">
+            <img src="/assets/bf/op-en-vivo.jpg" alt="Operaciones en vivo" width="640" height="256" loading="lazy" decoding="async">
+            <h3>Operación en vivo</h3>
+            <p>Juan Pablo opera y explica entrada, salida y gestión de riesgo.</p>
+          </div>
+          <div class="tile">
+            <img src="/assets/bf/recuento.jpg" alt="Recuento de estrategia en vivo" width="640" height="256" loading="lazy" decoding="async">
+            <h3>Recuento semanal</h3>
+            <p>La estrategia de la semana, en vivo y con espacio para tus preguntas.</p>
+          </div>
+          <div class="tile">
+            <img src="/assets/bf/reportes.jpg" alt="Reportes de análisis profundos" width="640" height="256" loading="lazy" decoding="async">
+            <h3>Informes diarios y semanales</h3>
+            <p>Apertura del día, macro y escenarios.</p>
+          </div>
+          <div class="tile">
+            <img src="/assets/bf/ampliacion.jpg" alt="Ampliación de estrategia" width="640" height="256" loading="lazy" decoding="async">
+            <h3>Ampliación de mercados</h3>
+            <p>BTC, commodities, índices y divisas.</p>
+          </div>
+          <div class="tile">
+            <img src="/assets/bf/club-lectura.jpg" alt="Club de lectura" width="640" height="256" loading="lazy" decoding="async">
+            <h3>Club de lectura</h3>
+            <p>Resúmenes y audiolibros de libros clave.</p>
+          </div>
+          <div class="tile">
+            <img src="/assets/bf/comunidad.jpg" alt="Comunidad de Telegram y WhatsApp" width="640" height="256" loading="lazy" decoding="async">
+            <h3>Comunidad</h3>
+            <p>Grupo exclusivo de miembros en Telegram y WhatsApp.</p>
+          </div>
+        </div>
+
         <ul class="lista">
           <li><strong>Estrategias en tiempo real por Telegram</strong>, con cada operación acompañada de apertura a cierre.</li>
-          <li><strong>Operación en vivo</strong> con Juan Pablo, explicando entrada, salida y gestión de riesgo.</li>
-          <li><strong>Recuento semanal</strong> en vivo de la estrategia, con espacio para tus preguntas.</li>
-          <li><strong>Informes diarios y semanales</strong>: apertura del día, macro y escenarios.</li>
-          <li><strong>Ampliación de mercados</strong>: BTC, commodities, índices y divisas.</li>
           <li><strong>Análisis de empresas</strong> con reportes a fondo.</li>
           <li><strong>Kit de bienvenida</strong> en video: macro, bróker, mercado local y tipos de órdenes.</li>
-          <li><strong>Club de lectura</strong> con resúmenes y audiolibros.</li>
-          <li><strong>Comunidad</strong> exclusiva de miembros.</li>
         </ul>
-        <a class="boton boton--linea" href="https://pay.hotmart.com/S106746711K?off=mj8uw368" target="_blank" rel="noopener noreferrer">Quiero la anual</a>
-      </div>
-    </section>
+        <a class="btn btn--linea" href="https://pay.hotmart.com/S106746711K?off=mj8uw368" target="_blank" rel="noopener noreferrer">Quiero la anual</a>
+      </section>
 
-    <section id="paquete" aria-labelledby="t-paquete">
-      <p class="kicker">Oferta 2 · Mejor valor</p>
-      <h2 id="t-paquete">Membresía anual + De Cero a Tactical Investor</h2>
-      <p class="intro">Aprende a operar desde cero con método y practica acompañado, con un año completo de Membresía Premium.</p>
-      <div class="detalle detalle--top">
-        <p class="detalle__precio">USD 1.176 <del>USD 2.335,20</del></p>
+      <hr class="divisor">
+
+      <section id="paquete" aria-labelledby="t-paquete" class="contenido">
+        <div class="encabezado">
+          <img src="/assets/bf/portada-decero.jpg" alt="" width="92" height="92" loading="lazy" decoding="async">
+          <div>
+            <p class="kicker">Oferta 2 · Mejor valor</p>
+            <h2 id="t-paquete">Membresía + <em>De Cero a Tactical Investor</em></h2>
+          </div>
+        </div>
+        <img class="banner" src="/assets/bf/bienvenido-decero.jpg" alt="Bienvenido a De Cero a Tactical Investor" width="900" height="286" loading="lazy" decoding="async">
+        <p class="intro" style="margin:0 0 18px;">Aprende a operar desde cero con método y practica acompañado, con un año completo de Membresía Premium. USD 1.176 en lugar de USD 2.335,20.</p>
+
         <ul class="lista">
           <li><strong>12 clases en vivo</strong> que arrancan el lunes 25 de enero de 2027. Lunes, martes y miércoles, de 6 a 8 p.m. (hora Colombia).</li>
           <li><strong>Los 5 pilares</strong>: análisis técnico, análisis fundamental y macro, psicotrading, estrategia y práctica, e impuestos para quien opera.</li>
@@ -314,89 +361,106 @@
           <li><strong>Certificado</strong> al terminar el programa.</li>
           <li><strong>1 año de Membresía Premium</strong>, con todo lo de la oferta 1.</li>
         </ul>
-        <a class="boton boton--oro" href="https://pay.hotmart.com/W106936189B?off=z85gik16" target="_blank" rel="noopener noreferrer">Quiero el paquete</a>
+        <a class="btn btn--hotmart" href="https://pay.hotmart.com/W106936189B?off=z85gik16" target="_blank" rel="noopener noreferrer">Quiero el paquete</a>
         <p class="nota">Cupos limitados por cohorte. No necesitas experiencia previa ni capital para empezar: practicas en cuenta demo.</p>
-      </div>
-    </section>
+      </section>
 
-    <section aria-labelledby="t-comparar">
-      <p class="kicker">Compara</p>
-      <h2 id="t-comparar">Cuál te conviene</h2>
-      <div class="tabla-wrap">
-        <table>
-          <thead>
-            <tr><th scope="col"></th><th scope="col">Membresía anual</th><th scope="col">Paquete</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Precio</th><td>USD 500</td><td>USD 1.176</td></tr>
-            <tr><th scope="row">Precio normal</th><td>USD 835,20</td><td>USD 2.335,20</td></tr>
-            <tr><th scope="row">Membresía Premium</th><td>1 año</td><td>1 año</td></tr>
-            <tr><th scope="row">Clases en vivo</th><td>No</td><td>12 clases desde el 25 de enero</td></tr>
-            <tr><th scope="row">Mes de acompañamiento</th><td>No</td><td>Sí</td></tr>
-            <tr><th scope="row">Campus y certificado</th><td>No</td><td>Sí</td></tr>
-            <tr><th scope="row">Ideal si</th><td>Ya conoces los mercados y quieres ver cómo opera Juan Pablo.</td><td>Empiezas de cero o quieres un sistema completo.</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+      <hr class="divisor">
 
-    <section class="prueba" aria-labelledby="t-prueba">
-      <h2 class="solo-lectores" id="t-prueba">Reconocimientos</h2>
-      <p class="prueba__frase">Juan Pablo Vieira, <em>Mejor trader del país según la BVC</em></p>
-      <div class="logos">
-        <img src="/assets/rec-bvc.webp" alt="Bolsa de Valores de Colombia" style="--alto:40" loading="lazy" decoding="async">
-        <img src="/assets/rec-rankia.webp" alt="Rankia Awards 2024" style="--alto:44" loading="lazy" decoding="async">
-        <img src="/assets/rec-banrep.webp" alt="Banco de la República" style="--alto:44" loading="lazy" decoding="async">
-        <img src="/assets/rec-bolsa-millonaria.webp" alt="Bolsa Millonaria" style="--alto:38" loading="lazy" decoding="async">
-        <img src="/assets/rec-exness-team-pro.webp" alt="Exness Team Pro" style="--alto:19" loading="lazy" decoding="async">
-      </div>
-    </section>
-
-    <section aria-labelledby="t-faq">
-      <p class="kicker">Preguntas frecuentes</p>
-      <h2 id="t-faq">Antes de decidir</h2>
-      <details>
-        <summary>Cómo es el pago</summary>
-        <p>El pago se hace en Hotmart, una plataforma de pagos segura. Ahí eliges tu método de pago al completar la compra. Cada botón de esta página lleva directo al pago de esa oferta.</p>
-      </details>
-      <details>
-        <summary>Cómo es el acceso</summary>
-        <p>Al pagar recibes la confirmación de Hotmart en tu correo. Para cualquier duda sobre tus accesos, escríbenos por WhatsApp.</p>
-        <a class="boton boton--wa" style="margin-bottom:14px;" href="https://wa.me/573504932994?text=Hola%20Cristy%2C%20tengo%20una%20duda%20sobre%20mis%20accesos" target="_blank" rel="noopener noreferrer">Habla con Cristy</a>
-      </details>
-      <details>
-        <summary>Para quién es la Membresía anual</summary>
-        <p>Para personas que ya conocen los mercados y quieren ver, en tiempo real, cómo opera Juan Pablo y por qué toma cada decisión.</p>
-      </details>
-      <details>
-        <summary>Para quién es el paquete</summary>
-        <p>Para quien quiere empezar desde cero o armar un sistema propio: 12 clases en vivo, práctica en cuenta demo, acompañamiento y un año de Membresía Premium para seguir aprendiendo.</p>
-      </details>
-      <details>
-        <summary>Esto es asesoría o gestión de dinero</summary>
-        <p>No. Es una oferta educativa. Cada persona decide y opera en su propia cuenta, bajo su responsabilidad. No se garantizan ganancias.</p>
-      </details>
-    </section>
-
-    <section aria-labelledby="t-soporte">
-      <div class="soporte">
-        <p class="kicker">Soporte de esta campaña</p>
-        <h2 id="t-soporte">Resolvemos tus dudas antes de que pagues</h2>
-        <p class="intro" style="margin-bottom:0;">Escríbenos por WhatsApp y te ayudamos a elegir.</p>
-        <div class="botones">
-          <a class="boton boton--wa" href="https://wa.me/573504932994?text=Hola%20Cristy%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20oferta%20de%20Black%20Friday" target="_blank" rel="noopener noreferrer">Habla con Cristy</a>
-          <a class="boton boton--wa-linea" href="https://wa.me/573011779037?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20oferta%20de%20Black%20Friday" target="_blank" rel="noopener noreferrer">Habla con una asesora</a>
+      <section aria-labelledby="t-comparar" class="contenido">
+        <p class="kicker">Compara</p>
+        <h2 id="t-comparar">Cuál te <em>conviene</em></h2>
+        <div class="tabla-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col"></th><th scope="col">Membresía anual</th><th scope="col">Paquete</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Precio</th><td>USD 500</td><td>USD 1.176</td></tr>
+              <tr><th scope="row">Precio normal</th><td>USD 835,20</td><td>USD 2.335,20</td></tr>
+              <tr><th scope="row">Membresía Premium</th><td>1 año</td><td>1 año</td></tr>
+              <tr><th scope="row">Clases en vivo</th><td>No</td><td>12 clases desde el 25 de enero</td></tr>
+              <tr><th scope="row">Mes de acompañamiento</th><td>No</td><td>Sí</td></tr>
+              <tr><th scope="row">Campus y certificado</th><td>No</td><td>Sí</td></tr>
+              <tr><th scope="row">Ideal si</th><td>Ya conoces los mercados y quieres ver cómo opera Juan Pablo.</td><td>Empiezas de cero o quieres un sistema completo.</td></tr>
+            </tbody>
+          </table>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <footer class="pie">
-      <p class="pie__limitada">Oferta por tiempo limitado: Black Weekend</p>
-      <p class="pie__legal">Esta página es informativa y educativa. No constituye asesoría de inversión ni gestión de dinero. No se garantizan ganancias, y los resultados pasados no garantizan resultados futuros. Operar en los mercados implica riesgo de pérdida.</p>
-      <p class="pie__meta"><a href="https://www.ttrading.co" target="_blank" rel="noopener noreferrer">ttrading.co</a> · Tactical Assets S.A.S.</p>
-    </footer>
+      <hr class="divisor">
 
-  </main>
+      <section aria-labelledby="t-jp">
+        <p class="kicker">Con quién aprendes</p>
+        <h2 id="t-jp">Juan Pablo Vieira <em>en vivo</em></h2>
+        <div class="galeria">
+          <img class="galeria__grande" src="/assets/bf/foto-escenario-2.jpg" alt="Juan Pablo Vieira presentando ante el público en un auditorio" width="800" height="534" loading="lazy" decoding="async">
+          <img class="galeria__chica" src="/assets/bf/foto-jp.jpg" alt="Retrato de Juan Pablo Vieira" width="700" height="933" loading="lazy" decoding="async">
+          <img class="galeria__chica" src="/assets/bf/foto-escenario-1.jpg" alt="Juan Pablo Vieira en el escenario de COIN" width="800" height="534" loading="lazy" decoding="async">
+        </div>
+        <div class="prueba">
+          <p class="prueba__frase">Juan Pablo Vieira, <em>Mejor trader del país según la BVC</em></p>
+          <div class="logos">
+            <img src="/assets/rec-bvc.webp" alt="Bolsa de Valores de Colombia" style="--alto:40" loading="lazy" decoding="async">
+            <img src="/assets/rec-rankia.webp" alt="Rankia Awards 2024" style="--alto:44" loading="lazy" decoding="async">
+            <img src="/assets/rec-banrep.webp" alt="Banco de la República" style="--alto:44" loading="lazy" decoding="async">
+            <img src="/assets/rec-bolsa-millonaria.webp" alt="Bolsa Millonaria" style="--alto:38" loading="lazy" decoding="async">
+            <img src="/assets/rec-exness-team-pro.webp" alt="Exness Team Pro" style="--alto:19" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </section>
+
+      <hr class="divisor">
+
+      <section aria-labelledby="t-faq" class="contenido">
+        <p class="kicker">Preguntas frecuentes</p>
+        <h2 id="t-faq">Antes de <em>decidir</em></h2>
+        <div class="faq">
+          <details>
+            <summary>Cómo es el pago</summary>
+            <p>El pago se hace en Hotmart, una plataforma de pagos segura. Ahí eliges tu método de pago al completar la compra. Cada botón de esta página lleva directo al pago de esa oferta.</p>
+          </details>
+          <details>
+            <summary>Cómo es el acceso</summary>
+            <p>Al pagar recibes la confirmación de Hotmart en tu correo. Para cualquier duda sobre tus accesos, escríbenos por WhatsApp.</p>
+            <a class="btn btn--wa" href="https://wa.me/573504932994?text=Hola%20Cristy%2C%20tengo%20una%20duda%20sobre%20mis%20accesos" target="_blank" rel="noopener noreferrer">Habla con Cristy</a>
+          </details>
+          <details>
+            <summary>Para quién es la Membresía anual</summary>
+            <p>Para personas que ya conocen los mercados y quieren ver, en tiempo real, cómo opera Juan Pablo y por qué toma cada decisión.</p>
+          </details>
+          <details>
+            <summary>Para quién es el paquete</summary>
+            <p>Para quien quiere empezar desde cero o armar un sistema propio: 12 clases en vivo, práctica en cuenta demo, acompañamiento y un año de Membresía Premium para seguir aprendiendo.</p>
+          </details>
+          <details>
+            <summary>Esto es asesoría o gestión de dinero</summary>
+            <p>No. Es una oferta educativa. Cada persona decide y opera en su propia cuenta, bajo su responsabilidad. No se garantizan ganancias.</p>
+          </details>
+        </div>
+      </section>
+
+      <section aria-labelledby="t-soporte">
+        <div class="soporte">
+          <p class="kicker">Soporte de esta campaña</p>
+          <h2 id="t-soporte">Resolvemos tus dudas <em>antes de pagar</em></h2>
+          <p class="intro" style="margin-bottom:8px;">Escríbenos por WhatsApp y te ayudamos a elegir.</p>
+          <div class="botones">
+            <a class="btn btn--wa" href="https://wa.me/573504932994?text=Hola%20Cristy%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20oferta%20de%20Black%20Friday" target="_blank" rel="noopener noreferrer">Habla con Cristy</a>
+            <a class="btn btn--wa-soporte" href="https://wa.me/573011779037?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20oferta%20de%20Black%20Friday" target="_blank" rel="noopener noreferrer">Habla con una asesora</a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="pie">
+        <p class="pie__limitada">Oferta por tiempo limitado: Black Weekend</p>
+        <img class="pie__logo" src="/assets/logo-isotipo.webp" alt="" width="23" height="26" loading="lazy">
+        <p class="pie__legal">Esta página es informativa y educativa. No constituye asesoría de inversión ni gestión de dinero. No se garantizan ganancias, y los resultados pasados no garantizan resultados futuros. Operar en los mercados implica riesgo de pérdida.</p>
+        <p class="pie__meta"><a href="https://www.ttrading.co" target="_blank" rel="noopener noreferrer">ttrading.co</a> · Tactical Assets S.A.S.</p>
+      </footer>
+
+    </main>
+  </div>
 
   <a class="flotante" href="https://wa.me/573504932994?text=Hola%20Cristy%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20oferta%20de%20Black%20Friday" target="_blank" rel="noopener noreferrer" aria-label="Escribir a Cristy por WhatsApp">
     <svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16.03 3C9.4 3 4.02 8.38 4.02 15.01c0 2.12.55 4.18 1.6 6L4 28l7.17-1.88a12 12 0 0 0 4.86 1.02h.01c6.63 0 12.02-5.39 12.02-12.02A11.93 11.93 0 0 0 16.03 3zm0 21.9h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.9 9.9 0 0 1-1.52-5.26c0-5.47 4.45-9.92 9.92-9.92 2.65 0 5.14 1.03 7.01 2.91a9.85 9.85 0 0 1 2.9 7.02c0 5.47-4.45 9.88-9.92 9.88zm5.44-7.43c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg>
