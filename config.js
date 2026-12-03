@@ -367,6 +367,7 @@ const CONFIG = {
       { titulo: null, fecha: '13 de noviembre', youtubeId: '1j4H97hXVYY', descripcion: '' },
       { titulo: null, fecha: '18 de noviembre', youtubeId: 'sG4DFvI6Tj4', descripcion: '' },
       { titulo: null, fecha: '25 de noviembre', youtubeId: 'c30TmDSLkmk', descripcion: '' },
+      { titulo: null, fecha: '2 de diciembre', youtubeId: 'kzNLPXjrBoI', descripcion: '' },
     ],
   },
 
@@ -430,6 +431,12 @@ const CONFIG = {
             titulo: null,
             fecha: '25 de noviembre',
             youtubeId: 'c30TmDSLkmk',
+            descripcion: '',
+          },
+          {
+            titulo: null,
+            fecha: '2 de diciembre',
+            youtubeId: 'kzNLPXjrBoI',
             descripcion: '',
           },
         ],
