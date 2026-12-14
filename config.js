@@ -104,7 +104,7 @@ const CONFIG = {
         },
       ],
     },
-    whatsapp: 'https://chat.whatsapp.com/FpLc71qGE9p26d7Wbw1FPy?mode=gi_t',
+    whatsapp: 'https://chat.whatsapp.com/FrfYmNMhMgD1iczObIqmIq?mode=gi_t',
   },
 
   /* --------------------------------------------------------------------------
